@@ -5,8 +5,17 @@
 # Also run with: python3 <test_XXX.py>
 # Run all test with: python3 -m unittest discover
 
-from duplicateScripts import *
+from pathlib import Path
+from scratch_dups.analyzer import *
 import unittest
+
+IGNORE_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "src"
+    / "scratch_dups"
+    / "data"
+    / "IgnoreBlocks.txt"
+)
 
 
 class TestDuplicateScripts(unittest.TestCase):
@@ -14,8 +23,9 @@ class TestDuplicateScripts(unittest.TestCase):
         self.assertEqual(find_dups(["a,b,c,d"]), [])
 
     def test_blocks2ignore(self):
-        self.assertEqual(blocks2ignore(),
-                         open('IgnoreBlocks.txt').read().splitlines())
+        with IGNORE_FILE.open(encoding='utf-8') as f:
+            expected = [line.strip() for line in f.read().splitlines() if line.strip()]
+        self.assertEqual(blocks2ignore(), expected)
 
     def test_get_next_blocks(self):
         self.assertEqual(get_next_blocks("uno", {"uno": {"next": "dos"},

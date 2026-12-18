@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package with dev & clustering extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[clustering,dev]"
+
+      - name: Run test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Smoke test CLI
+        run: |
+          scratch-dups data/test_projects.zip -i --format csv
+          scratch-dups data/test.sb3 -i --format json --output report.json

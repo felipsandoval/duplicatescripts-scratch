@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scratch-dups"
+version = "2.0.0"
+description = "Static analysis tool to detect duplicate scripts and foster abstraction in Scratch 3.0 projects."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+authors = [
+  { name = "Felipe Sandoval" }
+]
+keywords = ["scratch", "scratch3", "sb3", "static-analysis", "code-clones", "education", "clustering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Education",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+clustering = [
+  "numpy>=1.24",
+  "scikit-learn>=1.3",
+]
+dev = [
+  "pytest>=7.0",
+  "build>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/felipsandoval/duplicatescripts-scratch"
+Repository = "https://github.com/felipsandoval/duplicatescripts-scratch"
+Upstream = "https://github.com/davidrol6/duplicatescripts-scratch"
+
+[project.scripts]
+scratch-dups = "scratch_dups.cli:main_cli"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scratch_dups = ["data/IgnoreBlocks.txt"]
